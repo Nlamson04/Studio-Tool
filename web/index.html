@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FX Studio · Thiết kế tài nguyên</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/viewer.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button
+        class="square"
+        id="menu"
+        data-icon="menu"
+        aria-label="Danh sách công cụ"
+      ></button>
+      <div class="brand"><img src="/logo.svg" alt="FX" />Studio</div>
+      <nav>
+        <button id="design" class="tab selected" data-icon="studio">
+          Thiết kế</button
+        ><button id="open-lib" class="tab" data-icon="library">
+          Thư viện <small id="count"></small>
+        </button>
+      </nav>
+      <button id="engines" title="Kiểm tra engine">
+        <i></i><span>Máy cục bộ</span>
+      </button>
+      <button
+        class="square"
+        id="help"
+        data-icon="help"
+        title="Hướng dẫn"
+        aria-label="Hướng dẫn"
+      ></button>
+    </header>
+    <div id="layout">
+      <div id="shade" hidden></div>
+      <aside id="tools" aria-label="Công cụ">
+        <div id="nav"></div>
+        <button data-icon="engine" id="engine-list">Trạng thái engine</button>
+      </aside>
+      <main>
+        <div class="bar">
+          <h1 id="title"></h1>
+          <span id="format"></span>
+          <div class="actions">
+            <button
+              data-icon="texture"
+              class="square"
+              id="grid"
+              title="Lưới"
+              aria-pressed="true"
+            ></button
+            ><button
+              data-icon="bg"
+              class="square"
+              id="bg"
+              title="Đổi nền"
+            ></button
+            ><button
+              data-icon="full"
+              class="square"
+              id="full"
+              title="Phóng to vùng xem"
+            ></button>
+          </div>
+        </div>
+        <div id="view" class="dotted">
+          <div id="stage"></div>
+          <span id="mode"></span>
+          <div id="zoom">
+            <button id="minus" data-icon="minus" aria-label="Thu nhỏ"></button
+            ><button id="percent" title="Đặt lại thu phóng">100%</button
+            ><button id="plus" data-icon="plus" aria-label="Phóng to"></button>
+          </div>
+          <span id="dimensions"></span>
+        </div>
+        <div id="timeline" hidden></div>
+        <section id="shelf">
+          <div class="strip">
+            <h2 id="shelf-name">Mẫu hiệu ứng</h2>
+            <div class="actions" id="shelf-actions"></div>
+          </div>
+          <div id="results"></div>
+          <div id="result-info"></div>
+        </section>
+      </main>
+      <section id="panel" aria-label="Thông số">
+        <div class="bar">
+          <h2 data-icon="sfx-upstream">Thông số</h2>
+          <button
+            class="square"
+            id="reset"
+            title="Đặt lại thông số"
+            data-icon="reset"
+          ></button>
+        </div>
+        <div id="scroll">
+          <div id="fields" class="fields"></div>
+          <div id="brief">
+            <label for="prompt" id="prompt-label">Mô tả</label>
+            <textarea
+              id="prompt"
+              placeholder="Ghi chú ý tưởng cho tài nguyên…"
+              rows="2"
+              maxlength="6000"
+            ></textarea>
+            <div id="refbox">
+              <label id="drop"
+                ><input
+                  type="file"
+                  id="reference"
+                  accept="image/png,image/jpeg,image/webp"
+                /><img id="ref-preview" hidden alt="Ảnh tham chiếu" /><span
+                  data-icon="upload"
+                  id="ref-text"
+                  >Thêm ảnh tham chiếu</span
+                ></label
+              ><button
+                class="square"
+                data-icon="close"
+                id="clear-ref"
+                title="Bỏ ảnh"
+                hidden
+              ></button>
+            </div>
+          </div>
+          <details id="advanced">
+            <summary>Tùy chọn nâng cao</summary>
+            <div id="extra" class="fields"></div>
+            <div id="toggles"></div>
+          </details>
+          <p id="helper"></p>
+        </div>
+        <div id="submit">
+          <div id="effective"></div>
+          <div id="error" role="alert"></div>
+          <div id="job-progress" hidden>
+            <progress max="1"></progress
+            ><span id="progress-text" role="status"></span
+            ><button id="cancel-ai" hidden>Dừng tác vụ AI</button>
+          </div>
+          <button id="generate" class="primary" data-icon="vfx">
+            Tạo tài nguyên
+          </button>
+        </div>
+      </section>
+    </div>
+    <dialog id="dialog">
+      <div class="bar">
+        <h2 id="dialog-title"></h2>
+        <button
+          id="close"
+          data-icon="close"
+          class="square"
+          title="Đóng"
+        ></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+  </body>
+</html>

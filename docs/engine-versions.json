@@ -1,0 +1,22 @@
+{
+  "sfx-skill": {
+    "repo": "https://github.com/owoevan-dev/sfx-skill.git",
+    "commit": "c28bc08c4242a95b73c959f5f8fca47b953f7ab7"
+  },
+  "ComfyUI": {
+    "repo": "https://github.com/Comfy-Org/ComfyUI.git",
+    "commit": "25c0ed2844592eb4cf4a49513dd3822c0d4991e5"
+  },
+  "material-maker": {
+    "repo": "https://github.com/RodZill4/material-maker.git",
+    "commit": "8ab66fa760e241a125cfcacf54a204778d349f51"
+  },
+  "MengTo-Skills": {
+    "repo": "https://github.com/MengTo/Skills.git",
+    "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8"
+  },
+  "music-skill": {
+    "repo": "https://github.com/owoevan-dev/music-skill.git",
+    "commit": "a1ac2f3688aad82f15b09450b843ba782cbcf656"
+  }
+}

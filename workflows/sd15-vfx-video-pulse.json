@@ -1,0 +1,310 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "v1-5-pruned-emaonly.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "__PROMPT__",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "__NEGATIVE__",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": "__WIDTH__",
+      "height": "__HEIGHT__",
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": "__SEED__",
+      "steps": "__STEPS__",
+      "cfg": "__CFG__",
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "width": "__WIDTH__",
+      "height": "__HEIGHT__",
+      "batch_size": 1,
+      "color": 0
+    }
+  },
+  "8": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "7",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ],
+      "blend_factor": 0.12,
+      "blend_mode": "normal"
+    }
+  },
+  "9": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "7",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ],
+      "blend_factor": 0.35,
+      "blend_mode": "normal"
+    }
+  },
+  "10": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "7",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ],
+      "blend_factor": 0.62,
+      "blend_mode": "normal"
+    }
+  },
+  "11": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "7",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ],
+      "blend_factor": 0.86,
+      "blend_mode": "normal"
+    }
+  },
+  "12": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "7",
+        0
+      ],
+      "image2": [
+        "8",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "12",
+        0
+      ],
+      "image2": [
+        "9",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "13",
+        0
+      ],
+      "image2": [
+        "10",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "14",
+        0
+      ],
+      "image2": [
+        "11",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "15",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ]
+    }
+  },
+  "17": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "16",
+        0
+      ],
+      "image2": [
+        "6",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "17",
+        0
+      ],
+      "image2": [
+        "11",
+        0
+      ]
+    }
+  },
+  "19": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "18",
+        0
+      ],
+      "image2": [
+        "10",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "19",
+        0
+      ],
+      "image2": [
+        "9",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "20",
+        0
+      ],
+      "image2": [
+        "8",
+        0
+      ]
+    }
+  },
+  "22": {
+    "class_type": "ImageBatch",
+    "inputs": {
+      "image1": [
+        "21",
+        0
+      ],
+      "image2": [
+        "7",
+        0
+      ]
+    }
+  },
+  "23": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "22",
+        0
+      ],
+      "fps": 12.0
+    }
+  },
+  "24": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "23",
+        0
+      ],
+      "format": "mp4",
+      "codec": "auto",
+      "filename_prefix": "__PREFIX__"
+    }
+  }
+}

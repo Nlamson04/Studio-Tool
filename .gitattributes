@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.zip binary
+*.glb binary
+*.blend binary
+*.wav binary
+*.ogg binary
+*.flac binary
+*.mp4 binary
+*.webp binary
+*.safetensors binary

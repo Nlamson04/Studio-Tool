@@ -1,0 +1,14 @@
+{
+  "module": "combo",
+  "style": "ice",
+  "model": "sword",
+  "size": 256,
+  "frames": 12,
+  "duration": 2.4,
+  "fps": 24,
+  "seed": 73,
+  "render": true,
+  "ogg": true,
+  "prompt": "Băng Nguyệt - tụ lực, hai nhát chém, kết thúc bằng vụ nổ băng.",
+  "intensity": 0.85
+}

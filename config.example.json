@@ -1,0 +1,8 @@
+{
+  "blender_path": "",
+  "sfx_root": "",
+  "comfy_url": "http://127.0.0.1:8188",
+  "comfy_output_dir": "engines/ComfyUI/output",
+  "comfy_timeout_seconds": 7200,
+  "enable_codex_planner": false
+}

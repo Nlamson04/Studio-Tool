@@ -1,0 +1,99 @@
+{
+  "engines": {
+    "sfx-skill": {
+      "bytes": 1419644,
+      "sha256": "fe8e32cdcbaab6cf7d2eef8e23c3b5a40a6fd107cb6558185faf0af4c3134a1b",
+      "entry": "skills/sound-effects/scripts/sfx.py"
+    },
+    "ComfyUI": {
+      "bytes": 14114104,
+      "sha256": "71b71d595ce6358500dbb8e0e23b6251b24d6939f4b166f0941069e7c77f4160",
+      "entry": "main.py"
+    },
+    "music-skill": {
+      "bytes": 5288924,
+      "sha256": "ee2c6c6ca1b8308e0cc26a4a8027a8116c2fa1714bee4d6a8cd77c747298ac9c",
+      "entry": "skills/music-production/SKILL.md"
+    },
+    "material-maker": {
+      "bytes": 80675066,
+      "sha256": "24426b5a685cdd86b9663e7dc448ac660c97d85bf0181224934b7c5963db5e91",
+      "entry": "README.md"
+    },
+    "MengTo-Skills": {
+      "bytes": 187707951,
+      "sha256": "bffec43a092e1751ad65bbca83f52c94c8563fe6ceb2c1afdf5a7b9a1ba0f4ab",
+      "entry": "README.md"
+    }
+  },
+  "models": [
+    {
+      "path": "checkpoints/v1-5-pruned-emaonly.safetensors",
+      "bytes": 4265146304,
+      "sha256": "6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa",
+      "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/resolve/451f4fe16113bff5a5d2269ed5ad43b0592e9a14/v1-5-pruned-emaonly.safetensors"
+    },
+    {
+      "path": "checkpoints/sd_xl_base_1.0.safetensors",
+      "bytes": 6938078334,
+      "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/462165984030d82259a11f4367a4eed129e94a7b/sd_xl_base_1.0.safetensors"
+    },
+    {
+      "path": "checkpoints/stable-audio-open-1.0.safetensors",
+      "bytes": 4853889016,
+      "sha256": "7b20458a071231aaf32613b6fbc7945f28f34dbba4f295bb49bad56f5f66b57e",
+      "url": "https://huggingface.co/Comfy-Org/stable-audio-open-1.0_repackaged/resolve/3eb100708b423cf59fc5bf2a152f5cc1e7718062/stable-audio-open-1.0.safetensors"
+    },
+    {
+      "path": "text_encoders/t5-base.safetensors",
+      "bytes": 891646390,
+      "sha256": "a90903540cc02cbeb7ff9f823f1a80eb778c7e22426a0e620b01c77a5ec8f5b4",
+      "url": "https://huggingface.co/ComfyUI-Wiki/t5-base/resolve/3b4fe6ab1442ee7c2325de799d52608b74d287cd/t5-base.safetensors"
+    },
+    {
+      "path": "checkpoints/hunyuan_3d_v2.1.safetensors",
+      "bytes": 7365943290,
+      "sha256": "5f21e98a6cb99b13b5e224abaee33929570fff7af2b6a0060001559a04ba9d72",
+      "url": "https://huggingface.co/Comfy-Org/Hunyuan-3D-2.1/resolve/d28dcff0eb85a3740955e24cb1d53def66591278/hunyuan_3d_v2.1.safetensors"
+    },
+    {
+      "path": "diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "bytes": 9999658848,
+      "sha256": "456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
+    },
+    {
+      "path": "text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "bytes": 6735906897,
+      "sha256": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    },
+    {
+      "path": "vae/wan2.2_vae.safetensors",
+      "bytes": 1409400960,
+      "sha256": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors"
+    }
+  ],
+  "tools": {
+    "ffmpeg-9.1": {
+      "url": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip",
+      "bytes": 119467219,
+      "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+      "entry": "bin/ffmpeg.exe"
+    },
+    "material-1.8": {
+      "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip",
+      "bytes": 109622143,
+      "sha256": "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff",
+      "entry": "material_maker.exe"
+    },
+    "blender-5.3.1": {
+      "url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-x64.zip",
+      "sha256": "7545c1e6e505297e8ba63d2cd6939daeba6c90c91946a8f6b7ef741e334b8005",
+      "bytes": 425321584,
+      "entry": "blender.exe"
+    }
+  }
+}
