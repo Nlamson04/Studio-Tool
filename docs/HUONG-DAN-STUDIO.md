@@ -427,8 +427,8 @@ $ff = Resolve-Path ..\..\FFmpeg\bin
 
 | Thành phần | Nên lưu trong Git? | Nếu bỏ thì sao? |
 |---|---|---|
-| `studio/`, `web/`, `workflows/`, `tests/`, `docs/`, các ví dụ công khai, file cài, README, LICENSE | Có | Chứa ứng dụng, giao diện, mẫu đồ thị, kiểm thử và hướng dẫn |
-| `skills/fx-designer-studio/` | Tùy chọn. Gói mã giữ một bản nhỏ này | Hướng dẫn Codex sử dụng Studio. Website hoạt động độc lập. Nếu bỏ thì không dùng được INSTALL-SKILL.bat cho tới khi khôi phục thư mục |
+| `studio/`, `web/`, `workflows/`, `tests/`, `docs/`, các ví dụ công khai, file cài, README.md, LICENSE.md | Có | Chứa ứng dụng, giao diện, mẫu đồ thị, kiểm thử và hướng dẫn |
+| `skills/fx-designer-studio/` | Có | Bước 9/9 của INSTALL-ALL.bat cài hướng dẫn cho Codex. Nếu muốn bỏ qua bước này, thêm `--no-skill`. Website hoạt động độc lập. |
 | `skill/` nằm ngoài dự án | Không cần | Trùng nội dung với bản trong dự án. Đã đối chiếu và bỏ bản thừa |
 | `engines/sfx-skill` | Cài riêng | Đây là mã tạo âm thanh thật cho SFX Advanced, khác skill hướng dẫn Codex. Bỏ thì SFX Designer nội bộ vẫn hoạt động |
 | `engines/ComfyUI` và model | Cài riêng hoặc chuyển riêng theo quyền sử dụng | Thiếu chúng thì bốn mục AI không chạy được. Không ảnh hưởng combo theo mẫu |
@@ -447,7 +447,7 @@ GitHub chặn tệp lớn hơn 100 MiB trong Git thông thường. Cả ba tệp
 
 ```powershell
 git init -b main
-git add -- .gitignore AGENTS.md LICENSE README.md config.example.json requirements.txt setup.py *.bat installer studio web workflows skills docs examples tests
+git add -- .gitignore AGENTS.md LICENSE.md README.md config.example.json requirements.txt setup.py *.bat installer studio web workflows skills docs examples tests
 git status --short
 git diff --cached --stat
 ```
@@ -464,7 +464,7 @@ Phần này chỉ là hướng dẫn. Không có kho nào được công khai ho
 
 ### B. Dựng máy thứ hai
 
-**Khuyên dùng** · Clone hoặc giải nén kho mã rồi chạy INSTALL-ALL.bat. Chạy START-ALL.bat để mở cả hai dịch vụ. Bỏ qua các bước thủ công bên dưới nếu dùng cách này. Không đưa .runtime lên Git.
+**Khuyên dùng** · Clone hoặc giải nén kho mã rồi chạy INSTALL-ALL.bat. Bộ cài tự ghi skill và đường dẫn Studio vào hồ sơ người dùng. Xem [chi tiết về sao lưu skill và tùy chọn bỏ qua](CAI-DAT-MOT-LAN.md). Chạy START-ALL.bat để mở cả hai dịch vụ. Bỏ qua các bước thủ công bên dưới nếu dùng cách này. Không đưa .runtime lên Git.
 
 #### Cài đặt thủ công
 
@@ -510,7 +510,7 @@ $pyComfy = Resolve-Path .\engines\ComfyUI\.venv\Scripts\python.exe
 8. Nếu đã có môi trường khác, đặt `$env:COMFY_PYTHON = 'D:\DuongDan\python.exe'` trong cửa sổ PowerShell rồi chạy batch. Nếu dùng [ComfyUI Desktop](https://docs.comfy.org/installation/desktop/windows) hoặc portable riêng, mở trực tiếp phần mềm đó, xem đúng cổng và sửa `comfy_url` cùng thư mục output. Địa chỉ phải là HTTP trên chính máy, không thêm `/api` vào config. Studio tự nối phần này.
 9. Chuyển đúng các nhóm model ở mục 6 qua ổ cứng ngoài nếu quyền sử dụng cho phép. Không chuyển token hoặc tài khoản. Có thể so SHA-256 hai bản của tệp lớn bằng `Get-FileHash -Algorithm SHA256 -LiteralPath 'đường-dẫn-tệp'` trên cả hai máy. Đối chiếu giấy phép từng model trước khi phân phối.
 10. Mở ComfyUI, kiểm tra thiết bị trong log, thử SD 1.5 trước. Sau đó thử từng nhóm AI. Thử **Cutscene** với 12 khung rồi mới tăng chất lượng. Lệnh `START-COMFY.bat gpu` chỉ tác động ComfyUI. Blender dùng cài đặt Cycles của phiên render riêng. Muốn kiểm soát thiết bị render, mở scene.blend trong Blender, chọn thiết bị tương thích trong Preferences và Render Properties rồi chạy thử.
-11. Nếu dùng Codex, mới cần `.\INSTALL-SKILL.bat`. Lệnh cài bản hướng dẫn vào hồ sơ người dùng rồi ghi `studio-root.txt`. Không lấy `studio-root.txt` từ máy cũ. Planner trên website là tùy chọn khác, chỉ hoạt động khi có CLI, đã đăng nhập, còn hạn mức, cấu hình bật và bạn xác nhận gửi dữ liệu.
+11. Với cách cài tối thiểu thủ công, chạy `.\INSTALL-SKILL.bat` nếu dùng Codex. Bản cài đầy đủ đã thực hiện bước này. Lệnh cài bản hướng dẫn vào hồ sơ người dùng rồi ghi `studio-root.txt`. Không lấy `studio-root.txt` từ máy cũ. Planner trên website là tùy chọn khác, chỉ hoạt động khi có CLI, đã đăng nhập, còn hạn mức, cấu hình bật và bạn xác nhận gửi dữ liệu.
 
 ### C. Chia việc giữa hai máy
 

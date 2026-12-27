@@ -13,10 +13,11 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 if __package__:
-    from . import hardware, transfer
+    from . import hardware, skill, transfer
 else:
     sys.path.insert(0, str(HERE))
     import hardware
+    import skill
     import transfer
 
 STATE = ROOT / ".runtime"
@@ -302,6 +303,9 @@ def main():
     parser.add_argument("--backend", choices=["auto", *hardware.BACKENDS], default="auto")
     parser.add_argument("--no-models", action="store_true")
     parser.add_argument(
+        "--no-skill", action="store_true", help="Bỏ qua cài hoặc kiểm tra skill Codex của người dùng."
+    )
+    parser.add_argument(
         "--check", action="store_true", help="Kiểm tra tệp mà không cài thêm engine hoặc model."
     )
     parser.add_argument("--plan", action="store_true", help="Chỉ phát hiện GPU và tính dung lượng.")
@@ -313,6 +317,8 @@ def main():
         return
     if opts.check:
         audit()
+        if not opts.no_skill:
+            skill.check(ROOT, log)
         if not opts.no_models:
             for spec in DATA["models"]:
                 log("  Đang kiểm tra SHA-256: " + spec["path"])
@@ -320,14 +326,16 @@ def main():
                     raise ValueError("Thiếu hoặc sai dữ liệu: " + spec["path"])
                 log("  OK " + spec["path"])
         return
-    log("[3/8] FFmpeg, Blender, Material Maker")
+    if not opts.no_skill:
+        skill.source(ROOT)  # Fail early if the checkout is incomplete.
+    log("[3/9] FFmpeg, Blender, Material Maker")
     vc_runtime()
     tools()
-    log("[4/8] Năm bộ mã nguồn theo docs/engine-versions.json")
+    log("[4/9] Năm bộ mã nguồn theo docs/engine-versions.json")
     engines()
-    log("[5/8] Studio, SFX và Music")
+    log("[5/9] Studio, SFX và Music")
     studio()
-    log("[6/8] Môi trường AI và kiểm tra thiết bị thật")
+    log("[6/9] Môi trường AI và kiểm tra thiết bị thật")
     if opts.backend != "auto":
         choices = [opts.backend]
     for i, backend in enumerate(choices):
@@ -339,13 +347,18 @@ def main():
             if i + 1 == len(choices):
                 raise
             log("  Thử môi trường riêng: " + choices[i + 1])
-    log("[7/8] Tám tệp model")
+    log("[7/9] Tám tệp model")
     if opts.no_models:
         log("  Đã bỏ qua model theo --no-models.")
     else:
         models()
-    log("[8/8] Kiểm tra Studio")
+    log("[8/9] Kiểm tra Studio")
     run(STUDIO, "-B", "-m", "studio.app", "--doctor", quiet=True)
+    log("[9/9] Codex skill · fx-designer-studio")
+    if opts.no_skill:
+        log("  Đã bỏ qua skill theo --no-skill.")
+    else:
+        skill.install(ROOT, log)
     log(f"ĐÃ CÀI XONG · {info['name']} · {info['backend']}")
     log("Chạy START-ALL.bat để mở Studio và ComfyUI.")
     if info["backend"] == "cpu":

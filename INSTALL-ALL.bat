@@ -17,6 +17,7 @@ set "UV=.runtime\uv-0.14.0\uv.exe"
 set "UV_ZIP=.runtime\uv-0.14.0.zip"
 set "UV_HASH=4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f"
 echo FX Studio - Cai dat tu dong Windows x64
+echo Includes the FX Designer Studio Codex skill for this user. Use --no-skill to skip.
 echo Full install: 8 models, 39.54 GiB. Allow 65-80 GiB free. Run again to resume.
 if not exist "installer\install.py" (
   echo Missing installer\install.py. Clone or extract the entire project first.
@@ -28,7 +29,7 @@ if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /i not "%PROCESSOR_ARCHITEW6432
 )
 if not exist ".runtime\" mkdir ".runtime"
 if exist "%UV%" goto python
-echo [1] Downloading uv 0.14.0 for a private Python runtime...
+echo [1/9] Downloading uv 0.14.0 for a private Python runtime...
 "%SystemRoot%\System32\curl.exe" --fail --location --proto "=https" --proto-redir "=https" --retry 4 --connect-timeout 30 --max-time 600 -o "%UV_ZIP%" "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"
 if not "%errorlevel%"=="0" goto fail
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $sha=[System.Security.Cryptography.SHA256]::Create(); $h=[BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($env:UV_ZIP))).Replace('-',''); if ($h -ne $env:UV_HASH) { throw 'uv checksum mismatch' }"
@@ -38,7 +39,7 @@ if not exist ".runtime\uv-0.14.0\" mkdir ".runtime\uv-0.14.0"
 if not "%errorlevel%"=="0" goto fail
 :python
 if exist "%BOOT%" goto install
-echo [2] Preparing isolated Python 3.12 ...
+echo [2/9] Preparing isolated Python 3.12 ...
 "%UV%" venv --managed-python --python 3.12 ".runtime\bootstrap"
 if not "%errorlevel%"=="0" goto fail
 :install
