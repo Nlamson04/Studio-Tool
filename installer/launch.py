@@ -1,5 +1,6 @@
 """Launch existing local services without changing drivers or the system PATH."""
 
+import http.client
 import json
 import os
 from pathlib import Path
@@ -9,21 +10,30 @@ import sys
 import time
 import urllib.request
 
-from hardware import BACKENDS, flags
+if __package__:
+    from .hardware import BACKENDS, flags
+else:
+    from hardware import BACKENDS, flags
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / ".runtime"
 ENGINE = ROOT / "engines/ComfyUI"
 
 
-def available(url):
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def read_local(url):
     try:
-        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(
+        with urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()).open(
             url, timeout=3
         ) as response:
-            return isinstance(json.load(response), dict)
-    except (OSError, ValueError):
-        return False
+            value = json.loads(response.read(1024 * 1024))
+            return value if isinstance(value, dict) else {}
+    except (OSError, ValueError, http.client.HTTPException):
+        return {}
 
 
 def running(port):
@@ -56,7 +66,7 @@ def comfy(mode):
             "-B",
             "-X",
             "utf8",
-            "main.py",
+            ENGINE / "main.py",
             *args,
             "--offline",
             "--disable-all-custom-nodes",
@@ -64,42 +74,87 @@ def comfy(mode):
             "--listen",
             "127.0.0.1",
             "--port",
-            "8188",
+            str(int(os.environ.get("FX_MANAGED_COMFY_PORT", "8188"))),
         ],
         cwd=ENGINE,
     )
 
 
+def studio_port():
+    # Never open a different checkout's UI when its port is already taken.
+    for port in range(8765, 8775):
+        if not running(port):
+            return port, False
+        status = read_local(f"http://127.0.0.1:{port}/api/status")
+        if status.get("studio") and status.get("exports") == str(ROOT / "exports"):
+            return port, True
+    raise RuntimeError("Studio ports 8765-8774 are busy.")
+
+
+def comfy_port(separate):
+    for port in range(8188, 8198):
+        if not running(port):
+            return port, False
+        stats = read_local(f"http://127.0.0.1:{port}/api/system_stats")
+        system = stats.get("system")
+        if not isinstance(system, dict):
+            continue
+        argv = system.get("argv") or []
+        if isinstance(argv, list) and argv and isinstance(argv[0], str):
+            entry = Path(argv[0])
+            if entry == ENGINE / "main.py":
+                return port, True
+            if entry.is_absolute():
+                continue
+        # Allow a manually started default server for a single checkout.
+        if port == 8188 and not separate:
+            return port, True
+    raise RuntimeError("ComfyUI ports 8188-8197 are busy.")
+
+
 def start():
     import webbrowser
+
+    port, existing = studio_port()
+    site = f"http://127.0.0.1:{port}"
+    headless = os.environ.get("FX_NO_BROWSER") == "1"
+    print("Studio:", site, flush=True)
 
     config = ROOT / "config.json"
     settings = json.loads(config.read_text(encoding="utf-8-sig")) if config.exists() else {}
     url = settings.get("comfy_url", "http://127.0.0.1:8188").rstrip("/")
+    env = os.environ.copy()
+    env.pop("FX_MANAGED_COMFY_PORT", None)
     if url in ("http://127.0.0.1:8188", "http://localhost:8188"):
-        if not running(8188):
-            # Both commands and cwd are fixed; keep the ComfyUI console open separately.
+        ai_port, ready = comfy_port(separate=port != 8765)
+        url = f"http://127.0.0.1:{ai_port}"
+        print("ComfyUI:", url, flush=True)
+        env["FX_MANAGED_COMFY_PORT"] = str(ai_port)
+        if not ready:
             child = subprocess.Popen(
                 [os.environ["ComSpec"], "/d", "/c", "START-COMFY.bat"],
                 cwd=ROOT,
-                creationflags=subprocess.CREATE_NEW_CONSOLE,
+                env=env,
+                creationflags=0 if headless else subprocess.CREATE_NEW_CONSOLE,
             )
             print("Waiting for ComfyUI (up to 180 seconds)...", flush=True)
             start_time = time.monotonic()
             while child.poll() is None and time.monotonic() - start_time < 180:
-                if running(8188):
+                if running(ai_port):
                     break
                 time.sleep(2)
-        if not available(url + "/api/system_stats"):
+        if not read_local(url + "/api/system_stats").get("system"):
             print("ComfyUI not ready. Check its console, then refresh engines in Studio.")
     else:
         print("Custom ComfyUI URL: start that server separately.")
-    if running(8765):
-        if not available("http://127.0.0.1:8765/api/status"):
-            raise RuntimeError("Port 8765 is already in use.")
-        webbrowser.open("http://127.0.0.1:8765")
+    if existing:
+        if not headless:
+            webbrowser.open(site)
         return 0
-    return subprocess.call([ROOT / ".venv/Scripts/python.exe", "-B", "-m", "studio.app"], cwd=ROOT)
+    cmd = [ROOT / ".venv/Scripts/python.exe", "-B", "-m", "studio.app", "--port", str(port)]
+    if headless:
+        cmd.append("--no-browser")
+    return subprocess.call(cmd, cwd=ROOT, env=env)
 
 
 if __name__ == "__main__":

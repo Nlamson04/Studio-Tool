@@ -375,7 +375,7 @@ function fields() {
     if (has("DENOISE")) field("denoise", "Denoise", [0.05, 1, 0.01], true);
     hint = engine.comfyui_running
       ? "Workflow chạy trên ComfyUI cục bộ."
-      : "Mở ComfyUI ở cổng 8188 rồi kiểm tra lại engine.";
+      : `Mở ComfyUI tại ${engine.comfy_url || "http://127.0.0.1:8188"} rồi kiểm tra lại engine.`;
     if (active === "ai3d")
       hint += " Kích thước chỉ áp dụng khi render Blender.";
   } else {
@@ -1148,6 +1148,12 @@ async function inspect() {
           " checkpoint kết nối",
       ),
     );
+    if (engine.comfy_url) root.append(el("p", "Máy chủ AI · " + engine.comfy_url));
+    if (engine.exports) {
+      const output = el("p", "Thư mục xuất · " + engine.exports);
+      output.style.overflowWrap = "anywhere";
+      root.append(output);
+    }
     if (!engine.comfyui_running)
       root.append(
         el(

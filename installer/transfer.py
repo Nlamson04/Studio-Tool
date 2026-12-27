@@ -42,7 +42,7 @@ def request(url, offset):
         req.add_header("Range", f"bytes={offset}-")
     if url.startswith("https://huggingface.co/") and os.environ.get("HF_TOKEN"):
         req.add_unredirected_header("Authorization", "Bearer " + os.environ["HF_TOKEN"])
-    return urllib.request.build_opener(HTTPSRedirect()).open(req, timeout=150)
+    return urllib.request.build_opener(HTTPSRedirect()).open(req, timeout=45)
 
 
 def stream(part, spec, log):
@@ -53,10 +53,14 @@ def stream(part, spec, log):
     if offset > total:
         raise ValueError("Tệp tải dở lớn hơn nguồn.")
     with request(spec["url"], offset) as res:
+        end = total
         if res.status == 206:
             token = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", res.headers.get("Content-Range", ""))
             if not token or int(token[1]) != offset or int(token[3]) != total:
                 raise ValueError("Content-Range không khớp.")
+            end = int(token[2]) + 1
+            if not offset < end <= total:
+                raise ValueError("Độ dài Content-Range không hợp lệ.")
         elif res.status == 200:
             offset = 0
             if int(res.headers.get("Content-Length", total)) != total:
@@ -66,16 +70,20 @@ def stream(part, spec, log):
         written = offset
         then = time.monotonic()
         with part.open("ab" if offset else "wb") as out:
-            while chunk := res.read(2**20):
+            # read1 returns the bytes already available, even on slow links.
+            read = getattr(res, "read1", res.read)
+            while chunk := read(2**20):
                 written += len(chunk)
-                if written > total:
+                if written > end:
                     raise ValueError("Máy chủ trả nhiều dữ liệu hơn dự kiến.")
                 out.write(chunk)
                 if time.monotonic() - then >= 8:
                     log(f"  {part.stem} {written/total:.1%} ({written//2**20}/{total//2**20} MiB)")
                     then = time.monotonic()
-    if written < total:
+    if written < end:
         raise OSError("Tải chưa đủ dữ liệu.")
+    # A complete, bounded 206 response can cover only part of the file.
+    return written < total
 
 
 def fetch(path, spec, log=print):
@@ -92,18 +100,30 @@ def fetch(path, spec, log=print):
     if part.is_symlink() or path.is_symlink():
         raise ValueError("Không ghi vào liên kết.")
     log(f"  {path.name} · {spec['bytes']/2**20:.1f} MiB")
+    sources = [spec["url"], *spec.get("mirrors", [])]
     for attempt in range(5):
+        source = sources[attempt % len(sources)]
         try:
-            stream(part, spec, log)
+            while stream(part, {**spec, "url": source}, log):
+                pass
             break
         except (OSError, http.client.HTTPException) as exc:
-            if isinstance(exc, urllib.error.HTTPError) and exc.code in (401, 403, 404):
+            if (
+                len(sources) == 1
+                and isinstance(exc, urllib.error.HTTPError)
+                and exc.code in (401, 403, 404)
+            ):
                 raise RuntimeError(
                     f"HTTP {exc.code}. Kiểm tra quyền truy cập và nguồn {spec['url']}"
                 ) from None
             if attempt == 4:
                 raise RuntimeError(f"Không tải được {path.name}. Đã giữ .part, hãy chạy lại.") from None
-            log(f"  Kết nối lại sau {2**attempt} giây...")
+            saved = part.stat().st_size if part.is_file() else 0
+            log(
+                f"  {path.name} · {type(exc).__name__} · đã lưu {saved/2**20:.1f} MiB. Kết nối lại sau {2**attempt} giây..."
+            )
+            if len(sources) > 1:
+                log("  Đổi nguồn tải, giữ nguyên SHA-256.")
             time.sleep(2**attempt)
     if not valid(part, spec):
         bad = part.with_name(part.name + "." + str(time.time_ns()) + ".invalid")

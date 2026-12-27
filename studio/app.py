@@ -84,6 +84,8 @@ def config():
     data = json.loads(p.read_text(encoding="utf-8-sig")) if p.exists() else {}
     if not isinstance(data, dict):
         raise ValueError("config.json must be a JSON object.")
+    if port := os.environ.get("FX_MANAGED_COMFY_PORT"):
+        data["comfy_url"] = f"http://127.0.0.1:{int(port)}"
     return data
 
 
@@ -157,6 +159,7 @@ def doctor():
         "ffmpeg": shutil.which("ffmpeg"),
         "sfx_skill_for_agent": sfx_path(c),
         "comfyui_running": online,
+        "comfy_url": c.get("comfy_url", "http://127.0.0.1:8188"),
         "checkpoints": models,
         "sd_checkpoints": catalog.sd_models(models, c),
         "catalog": catalog.list_workflows(WORKFLOWS, c),

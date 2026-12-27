@@ -12,9 +12,12 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(HERE))
-import hardware
-import transfer
+if __package__:
+    from . import hardware, transfer
+else:
+    sys.path.insert(0, str(HERE))
+    import hardware
+    import transfer
 
 STATE = ROOT / ".runtime"
 CACHE = STATE / "downloads"
@@ -152,15 +155,23 @@ def vc_runtime():
     )
 
 
-def tools():
-    t = DATA["tools"]
+def tools(check_only=False):
+    def tool(name, folder):
+        spec = DATA["tools"][name]
+        if check_only:
+            entry = folder / spec["entry"]
+            if not entry.is_file():
+                raise RuntimeError("Thiếu " + str(entry))
+            return entry
+        return unpack(name, spec, folder)
+
     ff = None
     for folder in [STATE / "ffmpeg/bin", ROOT.parent.parent / "FFmpeg/bin", ROOT / "FFmpeg/bin"]:
         if all((folder / k).is_file() for k in ("ffmpeg.exe", "ffprobe.exe")):
             ff = folder / "ffmpeg.exe"
             break
     if not ff:
-        ff = unpack("ffmpeg-9.1", t["ffmpeg-9.1"], STATE / "ffmpeg")
+        ff = tool("ffmpeg-9.1", STATE / "ffmpeg")
     os.environ["PATH"] = str(ff.parent) + os.pathsep + os.environ.get("PATH", "")
     enc = run(ff, "-hide_banner", "-encoders", quiet=True)
     for encoder in ("libvorbis", "libx264", "aac"):
@@ -172,15 +183,11 @@ def tools():
         Path(os.environ["LOCALAPPDATA"])
         / "Programs/Blender Foundation/blender-5.3.1-windows-x64/blender.exe"
     )
-    bl = (
-        standard
-        if standard.is_file()
-        else unpack("blender-5.3.1", t["blender-5.3.1"], STATE / "blender")
-    )
+    bl = standard if standard.is_file() else tool("blender-5.3.1", STATE / "blender")
     if not run(bl, "--version", quiet=True).startswith("Blender 5.3.1"):
         raise RuntimeError("Không đúng Blender 5.3.1")
     log("  Blender 5.3.1: " + str(bl))
-    mm = unpack("material-1.8", t["material-1.8"], STATE / "material-maker")
+    mm = tool("material-1.8", STATE / "material-maker")
     log("  Material Maker: " + str(mm))
 
 
@@ -206,9 +213,11 @@ def setup_ai(backend):
     pip(py, *hardware.torch_args(backend))
     pip(py, "-r", COMFY / "requirements.txt")
     run(py, "-I", "-m", "pip", "check")
+    log("  Đang thử phép tính PyTorch trên thiết bị, tối đa 4 phút...")
     text = run(py, "-I", "-B", "-X", "utf8", HERE / "hardware.py", backend, quiet=True, timeout=240)
     info = json.loads(text.strip().splitlines()[-1])
     log(f"  Torch {info['torch']} OK: {info['name']} ({info['memory']/GIB:.1f} GiB VRAM)")
+    log("  Đang khởi động thử ComfyUI ngoại tuyến, tối đa 8 phút...")
     with tempfile.TemporaryDirectory(dir=STATE) as temp:
         run(
             py,
@@ -271,6 +280,7 @@ def preflight(opts):
 
 
 def audit():
+    tools(check_only=True)
     for name, entry in DATA["engines"].items():
         if not (ENGINES / name / entry["entry"]).is_file():
             raise RuntimeError("Thiếu " + name)
@@ -281,6 +291,8 @@ def audit():
     if backend not in hardware.BACKENDS:
         raise RuntimeError("Thiết bị không hợp lệ.")
     py = STATE / ("ai-" + backend) / "Scripts/python.exe"
+    for python in (STUDIO, py):
+        run(python, "-I", "-m", "pip", "check")
     run(py, "-I", "-B", "-X", "utf8", HERE / "hardware.py", backend, timeout=200)
     run(STUDIO, "-B", "-m", "studio.app", "--doctor")
 
@@ -303,6 +315,7 @@ def main():
         audit()
         if not opts.no_models:
             for spec in DATA["models"]:
+                log("  Đang kiểm tra SHA-256: " + spec["path"])
                 if not transfer.valid(COMFY / "models" / spec["path"], spec):
                     raise ValueError("Thiếu hoặc sai dữ liệu: " + spec["path"])
                 log("  OK " + spec["path"])
@@ -334,6 +347,7 @@ def main():
     log("[8/8] Kiểm tra Studio")
     run(STUDIO, "-B", "-m", "studio.app", "--doctor", quiet=True)
     log(f"ĐÃ CÀI XONG · {info['name']} · {info['backend']}")
+    log("Chạy START-ALL.bat để mở Studio và ComfyUI.")
     if info["backend"] == "cpu":
         log("Chế độ CPU. Hãy cập nhật driver và chạy lại bộ cài nếu muốn dùng GPU.")
 

@@ -27,25 +27,25 @@ if /i not "%PROCESSOR_ARCHITECTURE%"=="AMD64" if /i not "%PROCESSOR_ARCHITEW6432
   goto fail
 )
 if not exist ".runtime\" mkdir ".runtime"
-if exist "%BOOT%" goto install
 if exist "%UV%" goto python
 echo [1] Downloading uv 0.14.0 for a private Python runtime...
 "%SystemRoot%\System32\curl.exe" --fail --location --proto "=https" --proto-redir "=https" --retry 4 --connect-timeout 30 --max-time 600 -o "%UV_ZIP%" "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"
-if errorlevel 1 goto fail
+if not "%errorlevel%"=="0" goto fail
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $sha=[System.Security.Cryptography.SHA256]::Create(); $h=[BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($env:UV_ZIP))).Replace('-',''); if ($h -ne $env:UV_HASH) { throw 'uv checksum mismatch' }"
-if errorlevel 1 goto fail
+if not "%errorlevel%"=="0" goto fail
 if not exist ".runtime\uv-0.14.0\" mkdir ".runtime\uv-0.14.0"
 "%SystemRoot%\System32\tar.exe" -xf "%UV_ZIP%" -C ".runtime\uv-0.14.0" uv.exe
-if errorlevel 1 goto fail
+if not "%errorlevel%"=="0" goto fail
 :python
+if exist "%BOOT%" goto install
 echo [2] Preparing isolated Python 3.12 ...
 "%UV%" venv --managed-python --python 3.12 ".runtime\bootstrap"
-if errorlevel 1 goto fail
+if not "%errorlevel%"=="0" goto fail
 :install
 "%BOOT%" -I -B -X utf8 -u "installer\install.py" %*
-if errorlevel 1 goto fail
+if not "%errorlevel%"=="0" goto fail
 echo.
-echo Completed. START-ALL.bat opens the installed local services.
+echo Completed.
 if not defined FX_NO_PAUSE pause
 exit /b 0
 :fail

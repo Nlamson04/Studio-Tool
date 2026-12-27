@@ -6,7 +6,7 @@
 
 1. Chọn đường dẫn ngắn, ghi được, ví dụ `D:\Studio`. Nên để trống 65–80 GiB, nhiều hơn khi dùng ROCm. Giữ thêm chỗ trống trên ổ Windows cho bộ nhớ ảo và tệp tạm. Cần Internet và driver đồ họa chính thức. Không cần cài Git nếu tải ZIP, không cần Python hệ thống hoặc Conda. Nếu Windows thiếu DLL như MSVCP140, cài [Microsoft Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe) rồi chạy lại.
 2. Nhấp đúp **INSTALL-ALL.bat**. Cho phép tải hết các tệp và giữ máy thức. Trình cài lấy Python riêng bằng uv, kiểm tra SHA-256 của các gói, cài ứng dụng, kiểm tra thiết bị bằng PyTorch, chạy thử ComfyUI rồi lần lượt tải 8 tệp model. Riêng model khoảng 39,54 GiB. Không có thao tác đăng nhập hay gửi nội dung của bạn lên Git.
-3. Khi thấy **ĐÃ CÀI XONG**, đọc dòng tên card và backend. Chạy **START-ALL.bat** khi muốn sử dụng. Nó mở ComfyUI và website ở [8765](http://127.0.0.1:8765). Nếu ComfyUI chưa sẵn sàng, chờ [8188](http://127.0.0.1:8188) mở được rồi bấm **Trạng thái engine → Kiểm tra lại**. Không đóng hai cửa sổ máy chủ khi còn tác vụ.
+3. Khi thấy **ĐÃ CÀI XONG**, đọc dòng tên card và backend. Chạy **START-ALL.bat** khi muốn sử dụng. Cổng mặc định là [8765 cho Studio](http://127.0.0.1:8765) và [8188 cho ComfyUI](http://127.0.0.1:8188). Nếu đã có bản khác đang chạy, đọc hai địa chỉ trong cửa sổ khởi động. Studio có thể chọn cổng tiếp theo như 8766 và 8189. Nếu ComfyUI chưa sẵn sàng, chờ địa chỉ ComfyUI vừa báo mở được rồi bấm **Trạng thái engine → Kiểm tra lại**. Không đóng hai cửa sổ máy chủ khi còn tác vụ.
 4. Thử Tạo ảnh → SD 1.5 ở 256 px, 6 bước. Sau đó thử Combo Designer. Xem [sổ tay từng chức năng](HUONG-DAN-STUDIO.md). Không cần chạy INSTALL.bat, FETCH-TOOLS.bat hay cài lại mỗi lần sử dụng.
 
 ## Nội dung đã cài
@@ -28,9 +28,15 @@ Trình cài đọc danh sách card của Windows và thông tin nvidia-smi khi c
 
 Tự phát hiện card không đảm bảo đủ VRAM cho Wan hoặc Hunyuan. Bộ cài không nâng cấp driver, thay đổi quyền quản trị, tắt bảo mật hay chỉnh bộ nhớ ảo. Bộ nhớ dưới 6 GiB được áp dụng chế độ tiết kiệm VRAM cho ComfyUI khi chạy được trên GPU.
 
+## Khi mở nhiều thư mục Studio
+
+Chạy **START-ALL.bat** trong thư mục muốn sử dụng. Kiểm tra địa chỉ trên trình duyệt và đường dẫn xuất trong Trạng thái engine. Bộ khởi động chỉ mở lại website có cùng thư mục `exports`. Nó dò cổng Studio từ 8765 đến 8774 và ComfyUI từ 8188 đến 8197 trên máy cục bộ. Nếu đã đặt một địa chỉ ComfyUI riêng trong `config.json`, hãy tự mở máy chủ đó. Thay đổi cổng tự động không ghi đè cấu hình của bạn.
+
+Mỗi phiên ComfyUI có thể nạp thêm một bộ model vào bộ nhớ. Trên máy ít RAM hoặc VRAM, hãy hoàn thành tác vụ và đóng phiên cũ trước khi chạy AI ở thư mục mới.
+
 ## Khi bị ngắt hoặc cần kiểm tra
 
-Chạy lại **INSTALL-ALL.bat**. Trình cài giữ các model đã khớp SHA-256, tải tiếp từ file .part nếu máy chủ hỗ trợ Range và giữ nguyên file hoàn chỉnh sai mã để bạn kiểm tra. Nếu file hoàn chỉnh hỏng, di chuyển riêng nó sang tên khác trước khi chạy lại. Nhật ký tóm tắt ở `.runtime/install.log`. Lỗi chi tiết của pip nằm trong cửa sổ lệnh. Không di chuyển thư mục sau khi đã cài môi trường Python. Mỗi máy nên clone bản mã sạch.
+Chạy lại **INSTALL-ALL.bat**. Trình cài giữ các model đã khớp SHA-256, tải tiếp từ file .part nếu máy chủ hỗ trợ Range và giữ nguyên file hoàn chỉnh sai mã để bạn kiểm tra. Nếu file hoàn chỉnh hỏng, di chuyển riêng nó sang tên khác trước khi chạy lại. Khi mất kết nối với nguồn FFmpeg, bộ cài thử luân phiên máy chủ Gyan và bản phát hành GitHub của Gyan, kiểm tra cùng một mã SHA-256 trước khi giải nén. Nếu thấy `Setup incomplete`, lần cài này chưa hoàn tất. Nhật ký tóm tắt ở `.runtime/install.log`. Lỗi chi tiết của pip nằm trong cửa sổ lệnh. Không di chuyển thư mục sau khi đã cài môi trường Python. Mỗi máy nên clone bản mã sạch.
 
 Các lệnh PowerShell tùy chọn dưới đây dùng riêng từng dòng.
 
@@ -43,7 +49,7 @@ Các lệnh PowerShell tùy chọn dưới đây dùng riêng từng dòng.
 
 - **--plan** kiểm tra card và dung lượng trước khi cài. Lần đầu vẫn tải uv và Python để thực hiện kiểm tra.
 - **--no-models** bỏ qua tải model. Có thể sao chép model riêng vào `engines/ComfyUI/models` theo mục 6 trong sổ tay rồi chạy lại bản đầy đủ để xác minh.
-- **--check** kiểm tra các tệp engine, thiết bị và SHA-256 model sau khi cài.
+- **--check** kiểm tra tệp khởi động của các engine, FFmpeg, FFprobe, phiên bản Blender, tệp chạy Material Maker, phụ thuộc Python, thiết bị PyTorch và SHA-256 các model. Thêm `--no-models` nếu muốn bỏ qua việc đọc lại gần 40 GiB dữ liệu. Lệnh kiểm tra không tự cài thêm engine hoặc model.
 - **--backend** cho phép chọn cpu, cu126, cu128, cu130, xpu hoặc rocm. Khi ép một backend, nếu không chạy được, trình cài sẽ báo lỗi. Bỏ tham số để quay về tự động. Nếu đã nâng cấp driver, chạy lại bộ cài ở chế độ tự động.
 
 Khi đưa lên Git, giải nén gói mã nguồn sạch. Giữ cả `installer/`, `docs/engine-versions.json`, các batch và `.gitignore`. Không đưa `.runtime/`, `.venv/`, `engines/`, các model, cấu hình cá nhân hay thư mục xuất lên Git.
