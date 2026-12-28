@@ -2,7 +2,12 @@
   <a href="../README.md">Tiếng Việt</a> &nbsp;·&nbsp; <strong>English</strong>
 </p>
 
-<h1 align="center"><img src="assets/studio-cover.webp" width="100%" alt="FX Designer Studio 2.0"></h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio-cover.webp">
+    <img src="assets/studio-cover.svg" width="100%" alt="FX Designer Studio 2.0">
+  </picture>
+</h1>
 
 <p align="center">
   <a href="#quick-start">Quick&nbsp;Start</a> &nbsp;|&nbsp; <a href="#demo">Demo</a> &nbsp;|&nbsp; <a href="#documentation">Documentation</a> &nbsp;|&nbsp; <a href="https://github.com/Nlamson04/Studio-Tool">⭐&nbsp;Star&nbsp;on&nbsp;GitHub</a> &nbsp;|&nbsp; <a href="https://github.com/Nlamson04/Studio-Tool/issues">Report&nbsp;an&nbsp;Issue</a>
