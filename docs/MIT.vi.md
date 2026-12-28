@@ -1,6 +1,6 @@
 # Giấy phép MIT của FX Designer Studio
 
-**Tiếng Việt** · [English](MIT.en.md)　|　[Nguyên văn MIT](../LICENSE.md) · [Về README](../README.md)
+**Tiếng Việt** · [English](MIT.en.md)　|　[Nguyên văn MIT](../LICENSE.md) · [Về README tiếng Việt](README.vi.md)
 
 Bản dịch này giúp bạn đọc hiểu giấy phép của mã nguồn Studio. Khi cần đối chiếu điều khoản hoặc phân phối phần mềm, hãy dùng [văn bản tiếng Anh đi kèm dự án](../LICENSE.md). Phần giải thích và các ví dụ dưới đây không bổ sung điều kiện cấp phép.
 

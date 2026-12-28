@@ -1,6 +1,6 @@
 # FX Designer Studio 2.0 · Demo
 
-[Tiếng Việt](../README.md) · [English](README.en.md) · [ZIP](../examples/demo-combo.zip) · [Preset](../examples/arcane-combo.json)
+[English](../README.md) · [Tiếng Việt](README.vi.md) · [ZIP](../examples/demo-combo.zip) · [Preset](../examples/arcane-combo.json)
 
 ## Huyền thuật / Arcane
 

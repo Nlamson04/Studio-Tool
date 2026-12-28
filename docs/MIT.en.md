@@ -1,6 +1,6 @@
 # FX Designer Studio MIT License
 
-[Tiếng Việt](MIT.vi.md) · **English**　|　[License file](../LICENSE.md) · [English README](README.en.md)
+[Tiếng Việt](MIT.vi.md) · **English**　|　[License file](../LICENSE.md) · [English README](../README.md)
 
 This page explains the license for Studio's source code and shows how it applies to common distribution scenarios. The [license file that ships with the project](../LICENSE.md) contains the governing terms. The examples below add no conditions.
 
