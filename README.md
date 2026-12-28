@@ -1,14 +1,92 @@
-# FX Designer Studio 2.0
+<p align="center">
+  <strong>Tiếng Việt</strong> &nbsp;·&nbsp; <a href="docs/README.en.md">English</a>
+</p>
 
-**Tiếng Việt** · [English](docs/README.en.md)　|　[Sổ tay Studio & ComfyUI](docs/HUONG-DAN-STUDIO.md) · [Giấy phép MIT](docs/MIT.vi.md)
+<h1 align="center"><img src="docs/assets/studio-cover.webp" width="100%" alt="FX Designer Studio 2.0"></h1>
 
-Tạo hiệu ứng, âm thanh và mô hình 3D cho game trên máy của bạn. Studio có **15 công cụ** trong một giao diện web cục bộ. Bạn có thể thử một vệt chém trong vài giây, rồi ghép chuyển động, âm thanh và camera thành một combo có thể chỉnh sửa.
+<p align="center">
+  <a href="#bắt-đầu-nhanh">Bắt&nbsp;đầu&nbsp;nhanh</a> &nbsp;|&nbsp; <a href="#demo">Demo</a> &nbsp;|&nbsp; <a href="#tài-liệu">Tài&nbsp;liệu</a> &nbsp;|&nbsp; <a href="https://github.com/Nlamson04/Studio-Tool">⭐&nbsp;Star&nbsp;on&nbsp;GitHub</a> &nbsp;|&nbsp; <a href="https://github.com/Nlamson04/Studio-Tool/issues">Báo&nbsp;lỗi</a>
+</p>
 
-![Bốn nhịp của combo mẫu gồm vòng tụ lực, hai vệt chém tím và tia sáng khi trúng đích](examples/demo-preview.png)
+<p align="center">
+  <strong>Create game VFX, animated 3D assets and sound workflows locally.</strong>
+</p>
 
-*Bốn hiệu ứng xuất từ Studio.* [Tải bộ combo mẫu](examples/demo-combo.zip) · [Xem thông số mẫu](examples/dark-combo.json) · [Đọc cách đưa vào game](docs/INTEGRATION.md)
+<p align="center">
+  <a href="LICENSE.md"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-298663?style=flat"></a>
+  <a href="docs/CAI-DAT-MOT-LAN.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-1967a5?style=flat"></a>
+  <a href="docs/SOURCES.md"><img alt="Blender" src="https://img.shields.io/badge/Blender-3D-c85b22?style=flat"></a>
+  <a href="docs/SOURCES.md"><img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-media-24825c?style=flat"></a>
+  <a href="workflows/README.md"><img alt="ComfyUI" src="https://img.shields.io/badge/ComfyUI-AI-6053ae?style=flat"></a>
+  <a href="skills/fx-designer-studio/SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-326485?style=flat"></a>
+  <a href="https://github.com/Nlamson04/Studio-Tool"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Nlamson04/Studio-Tool?style=flat&amp;logo=github&amp;label=Stars&amp;color=f59e0b"></a>
+</p>
 
-## Bắt đầu trên Windows
+Tạo vệt chém cho game 2D hoặc đồng bộ kiếm 3D, âm thanh và camera trong một đòn đánh. **15 công cụ** chạy trong một giao diện web trên máy bạn. Bạn có thể thử combo mẫu ngay cả khi máy không có GPU rời hoặc model AI. [Kiếm trên bìa là hình minh họa](docs/SHOWCASE.md).
+
+## Demo
+
+**Hai giây, bốn nhịp.** Tụ lực ở 0,00 s, chém ở 0,50 s và 0,92 s, rồi va chạm ở **1,36 s**. Mở `timeline.json` để biết chính xác lúc nào cần phát từng sprite và âm thanh.
+
+**[Tải ZIP mẫu · 3,64 MiB](https://raw.githubusercontent.com/Nlamson04/Studio-Tool/main/examples/demo-combo.zip)** · [Thông số mẫu](examples/arcane-combo.json) · [Đưa vào game](docs/INTEGRATION.md)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/combo-ui.webp">
+  <img width="100%" src="docs/assets/combo-steps-vi.webp" alt="Combo Designer từ thiết lập 256 px, xem kiếm và vệt chém đến timeline bốn nhịp và nút ZIP đầy đủ">
+</picture>
+
+Ảnh động không tiếng ghép từ [giao diện thật](docs/assets/combo-ui.webp) và các tệp xuất. [Gói mẫu trong kho](examples/demo-combo.zip) có 36 tệp, gồm `asset.glb` với clip `FX_Combo`, PNG, sprite sheet, WebP, WAV và JSON. [Xem bốn hiệu ứng trong ZIP](examples/demo-preview.png).
+
+[Nếu Studio hữu ích với bạn, hãy cân nhắc tặng dự án một ⭐ trên GitHub nhé!](https://github.com/Nlamson04/Studio-Tool)
+
+## Vì sao dùng Studio?
+
+- **Tinh chỉnh ngay trong trình duyệt.** Đổi màu, cường độ và seed, xem từng hiệu ứng rồi phát thử cả chuỗi.
+- **Giữ quyền chỉnh sửa.** Mỗi lần xuất có thư mục riêng. Dùng lại riêng mô hình, ảnh có alpha, lớp âm thanh hoặc công thức JSON.
+- **Bắt đầu với phần cứng sẵn có.** Mười công cụ theo mẫu chạy ngoại tuyến sau khi cài phụ thuộc. Kết nối ComfyUI khi cần AI.
+
+![Vệt chém băng, sprite sheet tụ lực tám khung, cổng 3D trong trình xem GLB và hiệu ứng va chạm vàng](docs/assets/studio-gallery.webp)
+
+Từ trái qua phải là vệt chém băng, tám khung tụ lực của ZIP, [cổng 3D](examples/arcane-portal.json) và hiệu ứng va chạm. [Nguồn ảnh và thông số](docs/SHOWCASE.md).
+
+## Tính năng chính
+
+| Nhóm | Công việc |
+| --- | --- |
+| VFX & 2D · 4 | Vẽ hiệu ứng trong suốt, đóng gói sprite, tạo texture và vật liệu. |
+| 3D & Animation · 3 | Dựng đạo cụ, đặt keyframe và thử đường camera. |
+| Audio · 3 | Phối lớp âm thanh, tạo vòng nhạc và mở rộng với SFX Skill. |
+| AI · 4 | Tạo ảnh, hình khối 3D, hiệu ứng video và âm thanh qua ComfyUI. |
+| Combo · 1 | Gắn chuyển động, sprite, âm thanh và tín hiệu camera vào cùng một timeline. |
+
+<details>
+<summary><strong>Xem 15 công cụ, đầu ra và điều kiện sử dụng</strong></summary>
+
+| Công cụ | Khi nào nên dùng | Đầu ra hoặc điều kiện |
+| --- | --- | --- |
+| VFX Designer | Thử màu và hình của vòng phép, vệt chém hoặc vụ nổ | PNG trong suốt, mặt nạ và tâm xoay |
+| Sprite Designer | Tạo hiệu ứng động cho game 2D | Ảnh ghép nhiều khung, WebP động, thông tin khung và FPS |
+| Texture Designer | Tạo bề mặt lặp hoặc xử lý ảnh tham chiếu | Ảnh màu và các bản đồ bề mặt |
+| Material Designer | Chuẩn bị vật liệu cho shader | Normal, roughness, metallic, AO, ORM và các kênh tùy mẫu |
+| Tạo ảnh | Vẽ từ mô tả hoặc biến đổi ảnh gốc | ComfyUI với SD 1.x, SDXL hoặc workflow tương thích |
+| VFX & Video | Tạo hiệu ứng bằng AI hoặc làm ảnh chuyển động | Workflow SD hoặc Wan cùng model phù hợp |
+| 3D Designer | Dựng nhanh đạo cụ theo mẫu | GLB, tùy chọn cảnh Blender và ảnh render |
+| Animation | Thử chuyển động khớp cứng hoặc đạo cụ | GLB có keyframe, cần rig riêng cho biến dạng nhân vật |
+| Cutscene | Duyệt đường camera và cảnh ngắn | GLB, tùy chọn BLEND, PNG và MP4 |
+| Combo Designer | Đồng bộ hiệu ứng, chuyển động và âm thanh | Timeline, sprite, GLB, WAV, video tùy chọn |
+| Ảnh sang 3D | Lấy hình khối từ ảnh vật thể | Hunyuan3D 2.1 tạo mesh, cần làm thêm vật liệu và rig |
+| SFX Designer | Tạo âm thanh từ các lớp tổng hợp | WAV, từng lớp riêng và công thức JSON có thể sửa |
+| SFX Advanced | Làm việc với dự án âm thanh nhiều lớp | Cần SFX Skill trong `engines/`, có tệp dự án và trang nghe thử nếu engine tạo |
+| Music Designer | Tạo vòng nhạc nền theo mẫu | WAV có thể lặp |
+| Tạo âm thanh | Tạo âm thanh theo mô tả | Workflow ComfyUI, Stable Audio Open và bộ mã hóa T5 |
+
+**Mô tả và mẫu dựng sẵn.** Các công cụ theo mẫu dùng thông số, bảng màu và seed. Mô tả được lưu trong manifest khi không bật Codex planner. Muốn nội dung ảnh thay đổi theo câu chữ, chọn **Tạo ảnh**. Muốn dùng màu của ảnh gốc cho hiệu ứng, bật lấy màu tham chiếu.
+
+GLB theo mẫu xuất trực tiếp. Dùng Blender để lưu cảnh BLEND hoặc render ảnh, FFmpeg để xuất OGG và ghép MP4. SFX Advanced dùng engine SFX riêng, khác với skill điều phối Studio trong Codex.
+
+</details>
+
+## Bắt đầu nhanh
 
 **Cài một lần bằng `INSTALL-ALL.bat`. Những lần sau, mở `START-ALL.bat`.** Skill `fx-designer-studio` cho Codex đã nằm trong bộ cài đầy đủ. Bạn có thể sử dụng website khi chưa cài Codex.
 
@@ -32,70 +110,27 @@ cd Studio-Tool
 
 1. Nhấp đúp [INSTALL-ALL.bat](INSTALL-ALL.bat) trong thư mục chứa README. Giữ máy thức khi tải. Chờ dòng **ĐÃ CÀI XONG** cùng tên thiết bị.
 2. Nhấp đúp [START-ALL.bat](START-ALL.bat). Giữ hai cửa sổ máy chủ mở trong lúc làm việc.
-3. Trình duyệt thường mở [Studio tại cổng 8765](http://127.0.0.1:8765). [ComfyUI tại cổng 8188](http://127.0.0.1:8188) xử lý AI. Nếu máy đã chạy phiên khác, dùng địa chỉ in trong cửa sổ vừa mở.
+3. Trình duyệt thường mở Studio tại cổng 8765 (`http://127.0.0.1:8765`). ComfyUI tại cổng 8188 (`http://127.0.0.1:8188`) xử lý AI. Nếu máy đã chạy phiên khác, dùng địa chỉ in trong cửa sổ vừa mở.
 4. Bấm **Trạng thái engine → Kiểm tra lại**. Xem đường dẫn xuất và địa chỉ ComfyUI trước khi tạo. Kết thúc tác vụ rồi nhấn `Ctrl+C` trong từng cửa sổ máy chủ để dừng.
 
 > **Máy yếu hoặc muốn tiết kiệm ổ đĩa?** Dùng `.\INSTALL-ALL.bat --no-models` ngay từ đầu để bỏ qua tám tệp model. Bạn vẫn có bộ công cụ, môi trường AI và skill. Chạy lại không kèm tham số để lấy model sau.
 
-## Làm thử một combo kiếm băng
+### 3. Xuất combo đầu tiên
 
-Mở **Combo Designer**. Chọn tông **Băng**, mô hình kiếm, kích thước **256 px**, **12** khung sprite, **24 fps**, thời lượng **2,4 giây** và seed **73**. Các giá trị này có trong [ví dụ Băng Nguyệt](examples/bang-nguyet.json).
+Trong **Combo Designer**, chọn **Kiếm** và **Huyền thuật**. Đặt **256 px**, **8 khung**, **24 FPS**, **2 giây**, cường độ **85%**, seed **42**. Tắt các tùy chọn nâng cao. Bấm **Tạo tài nguyên → Phát combo → ZIP đầy đủ**. Kiểm tra tệp `timeline.json` trong gói vừa tải. Mỗi sprite chạy 8/24 giây, cả chuỗi dài 2 giây.
 
-1. **Duyệt chuyển động.** Bắt đầu với các tùy chọn render tắt. Tạo tài nguyên và xem bốn nhịp tụ lực, chém lần một, chém lần hai và va chạm. Mở `timeline.json` để xem thời điểm phát từng hiệu ứng.
-2. **Duyệt hình và tiếng.** Bật **Ghép MP4 hiệu ứng và âm thanh**. FFmpeg tạo `combo.mp4`. Bật thêm **Lưu cảnh Blender** để video có mô hình chuyển động và **Render ảnh PNG** để lấy ảnh tĩnh. Tùy chọn **Xuất thêm OGG** tạo bản âm thanh nén.
-3. **Đưa vào game.** Trong Thư viện, tải ZIP và mở `manifest.json`. Dùng `asset.glb` cho mô hình, các ảnh `*-sheet.png` cho sprite và WAV/OGG cho âm thanh. Dùng mốc giây trong timeline để phát hiệu ứng. Game của bạn xử lý va chạm và sát thương.
+Bạn cũng có thể dùng PowerShell trong thư mục Studio sau khi cài. Chạy từng lệnh riêng.
 
-Số khung sprite là số ô trên ảnh ghép. Số khung video phụ thuộc thời lượng và FPS. Đổi riêng hai thông số này nếu muốn video mượt hơn mà vẫn giữ cùng một bộ sprite.
+```powershell
+.\.venv\Scripts\python.exe -m studio.app --generate examples/arcane-combo.json
+.\DOCTOR.bat
+.\SELF-TEST.bat
+```
 
-## Chọn công cụ
+[DOCTOR.bat](DOCTOR.bat) kiểm tra môi trường. [SELF-TEST.bat](SELF-TEST.bat) chạy kiểm thử nhanh và bộ kiểm thử ngoại tuyến. Chúng không xác nhận GPU đủ VRAM để chạy từng model.
 
-| Công cụ | Khi nào nên dùng | Đầu ra hoặc điều kiện |
-| --- | --- | --- |
-| VFX Designer | Thử màu và hình của vòng phép, vệt chém hoặc vụ nổ | PNG trong suốt, mặt nạ và tâm xoay |
-| Sprite Designer | Tạo hiệu ứng động cho game 2D | Ảnh ghép nhiều khung, WebP động, thông tin khung và FPS |
-| Texture Designer | Tạo bề mặt lặp hoặc xử lý ảnh tham chiếu | Ảnh màu và các bản đồ bề mặt |
-| Material Designer | Chuẩn bị vật liệu cho shader | Normal, roughness, metallic, AO, ORM và các kênh tùy mẫu |
-| Tạo ảnh | Vẽ từ mô tả hoặc biến đổi ảnh gốc | ComfyUI với SD 1.x, SDXL hoặc workflow tương thích |
-| VFX & Video | Tạo hiệu ứng bằng AI hoặc làm ảnh chuyển động | Workflow SD hoặc Wan cùng model phù hợp |
-| 3D Designer | Dựng nhanh đạo cụ theo mẫu | GLB, tùy chọn cảnh Blender và ảnh render |
-| Animation | Thử chuyển động khớp cứng hoặc đạo cụ | GLB có keyframe, cần rig riêng cho biến dạng nhân vật |
-| Cutscene | Duyệt đường camera và cảnh ngắn | GLB, tùy chọn BLEND, PNG và MP4 |
-| Combo Designer | Đồng bộ hiệu ứng, chuyển động và âm thanh | Timeline, sprite, GLB, WAV, video tùy chọn |
-| Ảnh sang 3D | Lấy hình khối từ ảnh vật thể | Hunyuan3D 2.1 tạo mesh, cần làm thêm vật liệu và rig |
-| SFX Designer | Tạo âm thanh từ các lớp tổng hợp | WAV, từng lớp riêng và công thức JSON có thể sửa |
-| SFX Advanced | Làm việc với dự án âm thanh nhiều lớp | Cần SFX Skill trong `engines/`, có tệp dự án và trang nghe thử nếu engine tạo |
-| Music Designer | Tạo vòng nhạc nền theo mẫu | WAV có thể lặp |
-| Tạo âm thanh | Tạo âm thanh theo mô tả | Workflow ComfyUI, Stable Audio Open và bộ mã hóa T5 |
-
-**Mô tả và mẫu dựng sẵn.** Các công cụ theo mẫu dùng thông số, bảng màu và seed. Mô tả được lưu trong manifest khi không bật Codex planner. Muốn nội dung ảnh thay đổi theo câu chữ, chọn **Tạo ảnh**. Muốn dùng màu của ảnh gốc cho hiệu ứng, bật lấy màu tham chiếu.
-
-## Thử AI với ComfyUI
-
-Chọn **Tạo ảnh → SD 1.x / SDXL** rồi chọn `v1-5-pruned-emaonly.safetensors`. Thử ảnh 256 × 256 với 8 bước và mô tả `blue ice crystal, dark background, game icon`. Giữ seed cố định khi so sánh hai cấu hình. Tăng kích thước sau khi thử thành công. Với ảnh tham chiếu, denoise thấp thường giữ bố cục gốc tốt hơn.
-
-Thư mục [workflows](workflows/README.md) có 10 đồ thị mẫu. Bộ cài đưa tám tệp vào các thư mục con của `engines/ComfyUI/models/`. Danh sách checkpoint chỉ hiện một phần trong số đó vì bộ mã hóa, VAE và model khuếch tán nằm ở nhóm khác.
-
-| Nhóm | Tệp model chính | Mục đích |
-| --- | --- | --- |
-| Ảnh | SD 1.5 và SDXL Base | Tạo ảnh, biến đổi ảnh, thử hiệu ứng |
-| Âm thanh | Stable Audio Open và T5 Base | Sinh âm thanh theo mô tả |
-| 3D | Hunyuan3D 2.1 | Tạo hình khối từ ảnh |
-| Video | Wan 2.2 TI2V 5B, UMT5 XXL và VAE | Tạo video từ chữ hoặc ảnh |
-
-Xem [đường dẫn, dung lượng và SHA-256](installer/sources.json). Nếu nguồn tải yêu cầu quyền, dùng tài khoản được cấp quyền và đặt `HF_TOKEN` trong môi trường cá nhân. Giữ khóa truy cập ngoài mã nguồn. Khi dùng ComfyUI riêng, sửa `comfy_url` và `comfy_output_dir` trong `config.json` rồi mở máy chủ đó trước.
-
-## Skill cho Codex
-
-Bước 9 của bộ cài chép [hướng dẫn skill](skills/fx-designer-studio/SKILL.md) vào `%USERPROFILE%\.agents\skills\fx-designer-studio` và ghi đường dẫn của bản Studio hiện tại vào `studio-root.txt`. Mở một phiên Codex mới và thử yêu cầu sau.
-
-> Dùng $fx-designer-studio để tạo một combo kiếm băng. Kiểm tra engine trước, dùng ví dụ Băng Nguyệt, đồng bộ hai nhát chém với âm thanh, xuất GLB, sprite, WAV và timeline. Báo rõ phần nào chưa kiểm tra được.
-
-- Chạy lại cùng phiên bản và cùng đường dẫn sẽ giữ nguyên skill. Nếu skill khác, bản trước được sao lưu trong `%USERPROFILE%\.agents\backups\`.
-- Mỗi tài khoản Windows có một đường dẫn đang dùng cho skill này. Khi muốn chuyển giữa hai bản clone, chạy [INSTALL-SKILL.bat](INSTALL-SKILL.bat) trong bản muốn dùng rồi mở phiên Codex mới.
-- Bộ cài không cài ứng dụng Codex, đăng nhập tài khoản, bật planner hay thay đổi Blender MCP. Planner của website là tùy chọn riêng trong [cấu hình mẫu](config.example.json).
-- Trên máy dùng chung, có thể bỏ qua bước ghi vào hồ sơ bằng `--no-skill`. Website vẫn hoạt động.
-
-## Cài đặt nâng cao và cập nhật
+<details>
+<summary><strong>Cờ cài đặt, chọn GPU, kiểm tra và cập nhật</strong></summary>
 
 Chạy từng lệnh PowerShell riêng trong thư mục Studio.
 
@@ -113,6 +148,8 @@ Chạy từng lệnh PowerShell riêng trong thư mục Studio.
 Bộ cài tự thử CUDA cho NVIDIA, ROCm trên một số máy AMD chạy Windows 11 và XPU cho Intel Arc. Nếu chế độ tự động không dùng được GPU, bộ cài có thể chuyển sang CPU. Ép một backend sẽ dừng khi backend đó lỗi. Kiểm tra kết quả trong `.runtime/device.json`. Dung lượng VRAM thực tế quyết định workflow nào có thể chạy.
 
 **Cập nhật bằng Git.** Hoàn thành các tác vụ, dừng máy chủ, sao lưu `exports/` và `config.json`. Nếu bạn sửa mã, lưu lại thay đổi trước. Chạy `git pull --ff-only` rồi mở lại `INSTALL-ALL.bat` để kiểm tra phụ thuộc và cập nhật skill. Bộ cài giữ các thư mục engine đã tồn tại. Xem [phiên bản nguồn](docs/engine-versions.json) trước khi thay engine thủ công.
+
+</details>
 
 <details>
 <summary>Cài tối thiểu và sử dụng dòng lệnh</summary>
@@ -132,7 +169,73 @@ Trên macOS hoặc Linux, có thể thử `python3 setup.py` và `./.venv/bin/py
 
 </details>
 
-## Khi gặp sự cố
+## Quy trình hỗ trợ
+
+**Từ prototype đến game.** Dùng [combo Huyền thuật](examples/arcane-combo.json) để khớp thông số và mốc thời gian của ZIP. [Combo Bóng tối](examples/dark-combo.json) là biến thể 3,2 giây. Để thử từng thành phần riêng, bắt đầu với [cổng 3D](examples/arcane-portal.json) hoặc [âm thanh băng](examples/ice-audio.json).
+
+<details>
+<summary><strong>Kiếm Băng Nguyệt · Blender, FFmpeg và xuất video</strong></summary>
+
+Mở **Combo Designer**. Chọn tông **Băng**, mô hình kiếm, kích thước **256 px**, **12** khung sprite, **24 fps**, thời lượng **2,4 giây** và seed **73**. Các giá trị này có trong [ví dụ Băng Nguyệt](examples/bang-nguyet.json).
+
+1. **Duyệt chuyển động.** Bắt đầu với các tùy chọn render tắt. Tạo tài nguyên và xem bốn nhịp tụ lực, chém lần một, chém lần hai và va chạm. Mở `timeline.json` để xem thời điểm phát từng hiệu ứng.
+2. **Duyệt hình và tiếng.** Bật **Ghép MP4 hiệu ứng và âm thanh**. FFmpeg tạo `combo.mp4`. Bật thêm **Lưu cảnh Blender** để video có mô hình chuyển động và **Render ảnh PNG** để lấy ảnh tĩnh. Tùy chọn **Xuất thêm OGG** tạo bản âm thanh nén.
+3. **Đưa vào game.** Trong Thư viện, tải ZIP và mở `manifest.json`. Dùng `asset.glb` cho mô hình, các ảnh `*-sheet.png` cho sprite và WAV/OGG cho âm thanh. Dùng mốc giây trong timeline để phát hiệu ứng. Game của bạn xử lý va chạm và sát thương.
+
+Số khung sprite là số ô trên ảnh ghép. Số khung video phụ thuộc thời lượng và FPS. Đổi riêng hai thông số này nếu muốn video mượt hơn mà vẫn giữ cùng một bộ sprite.
+
+Chạy trực tiếp tệp mẫu sẽ yêu cầu render PNG và xuất OGG. Cần Blender và FFmpeg cho hai tùy chọn đó.
+
+</details>
+
+<details>
+<summary><strong>AI tùy chọn · ảnh, video, mesh và âm thanh với ComfyUI</strong></summary>
+
+Chọn **Tạo ảnh → SD 1.x / SDXL** rồi chọn `v1-5-pruned-emaonly.safetensors`. Thử ảnh 256 × 256 với 8 bước và mô tả `blue ice crystal, dark background, game icon`. Giữ seed cố định khi so sánh hai cấu hình. Tăng kích thước sau khi thử thành công. Với ảnh tham chiếu, denoise thấp thường giữ bố cục gốc tốt hơn.
+
+Thư mục [workflows](workflows/README.md) có 10 đồ thị mẫu. Bộ cài đưa tám tệp vào các thư mục con của `engines/ComfyUI/models/`. Danh sách checkpoint chỉ hiện một phần trong số đó vì bộ mã hóa, VAE và model khuếch tán nằm ở nhóm khác.
+
+| Nhóm | Tệp model chính | Mục đích |
+| --- | --- | --- |
+| Ảnh | SD 1.5 và SDXL Base | Tạo ảnh, biến đổi ảnh, thử hiệu ứng |
+| Âm thanh | Stable Audio Open và T5 Base | Sinh âm thanh theo mô tả |
+| 3D | Hunyuan3D 2.1 | Tạo hình khối từ ảnh |
+| Video | Wan 2.2 TI2V 5B, UMT5 XXL và VAE | Tạo video từ chữ hoặc ảnh |
+
+Xem [đường dẫn, dung lượng và SHA-256](installer/sources.json). Nếu nguồn tải yêu cầu quyền, dùng tài khoản được cấp quyền và đặt `HF_TOKEN` trong môi trường cá nhân. Giữ khóa truy cập ngoài mã nguồn. Khi dùng ComfyUI riêng, sửa `comfy_url` và `comfy_output_dir` trong `config.json` rồi mở máy chủ đó trước.
+
+</details>
+
+<details>
+<summary><strong>Thư viện, chia sẻ và tích hợp game</strong></summary>
+
+- Studio lắng nghe tại `127.0.0.1`. Dùng trên máy cá nhân và giữ máy chủ ngoài Internet công cộng. Chỉ chạy workflow và mã mở rộng từ nguồn bạn tin cậy.
+- Mở **Thư viện** để xem lại lần xuất, tải file hoặc khôi phục ảnh PNG bị ngắt khi dữ liệu ComfyUI còn khớp. ZIP đầy đủ có thể chứa mô tả và nhật ký. Dùng **Chia sẻ** để tạo gói gọn hơn rồi kiểm tra trước khi gửi.
+- Với Unity, Unreal, Godot hoặc Three.js, kiểm tra trục Y, đơn vị mét và quy ước normal map. Bản đồ ORM dùng R cho AO, G cho roughness và B cho metallic. Xem [hướng dẫn tích hợp](docs/INTEGRATION.md).
+- Khi chuyển máy, clone mã nguồn mới. Các thư mục `.runtime/`, `.venv/`, `engines/`, `exports/` và `config.json` thuộc từng máy. Giữ tài nguyên cá nhân ở bản sao lưu riêng.
+
+</details>
+
+## Codex Skill
+
+Bước 9 của bộ cài chép [hướng dẫn skill](skills/fx-designer-studio/SKILL.md) vào `%USERPROFILE%\.agents\skills\fx-designer-studio` và ghi đường dẫn của bản Studio hiện tại vào `studio-root.txt`. Mở một phiên Codex mới và thử yêu cầu sau.
+
+> Dùng $fx-designer-studio để tạo một combo kiếm băng. Kiểm tra engine trước, dùng ví dụ Băng Nguyệt, đồng bộ hai nhát chém với âm thanh, xuất GLB, sprite, WAV và timeline. Báo rõ phần nào chưa kiểm tra được.
+
+- Chạy lại cùng phiên bản và cùng đường dẫn sẽ giữ nguyên skill. Nếu skill khác, bản trước được sao lưu trong `%USERPROFILE%\.agents\backups\`.
+- Mỗi tài khoản Windows có một đường dẫn đang dùng cho skill này. Khi muốn chuyển giữa hai bản clone, chạy [INSTALL-SKILL.bat](INSTALL-SKILL.bat) trong bản muốn dùng rồi mở phiên Codex mới.
+- Bộ cài không cài ứng dụng Codex, đăng nhập tài khoản, bật planner hay thay đổi Blender MCP. Planner của website là tùy chọn riêng trong [cấu hình mẫu](config.example.json).
+- Trên máy dùng chung, có thể bỏ qua bước ghi vào hồ sơ bằng `--no-skill`. Website vẫn hoạt động.
+
+## Tài liệu
+
+- [Sổ tay 15 công cụ và ComfyUI](docs/HUONG-DAN-STUDIO.md) · [Cài đặt một lần](docs/CAI-DAT-MOT-LAN.md) · [Cấu hình mẫu](config.example.json)
+- [Đưa tài nguyên vào game](docs/INTEGRATION.md) · [Workflow AI](workflows/README.md) · [Nguồn và giấy phép phụ thuộc](docs/SOURCES.md)
+- [Ảnh và demo](docs/SHOWCASE.md) · [Biên bản thử trên Windows](docs/HUONG-DAN-STUDIO.md#test) · [Ghi chú kiểm thử bản cũ](docs/TEST-REPORT.md)
+
+**Phạm vi kiểm thử.** Đã thử combo mẫu và các bài kiểm tra ngoại tuyến trên Windows. Biên bản trước ghi nhận SD 1.5 trên CPU, Stable Audio Open, Blender 5.3.1 và FFmpeg. Lần thử Hunyuan3D 2.1 dừng trước khi có GLB. Chưa xác nhận suy luận SDXL, Wan hoặc hiệu năng trên mọi GPU. SHA-256 chỉ xác nhận tệp đã tải khớp danh mục.
+
+## Khắc phục sự cố
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |
@@ -143,19 +246,16 @@ Trên macOS hoặc Linux, có thể thử `python3 setup.py` và `./.venv/bin/py
 | Skill trỏ nhầm bản Studio | Chạy `INSTALL-SKILL.bat` từ bản đúng và mở phiên Codex mới. Tìm bản trước trong `.agents\backups` của tài khoản Windows. |
 | Thiếu DLL trên Windows | Xem [hướng dẫn cài đặt](docs/CAI-DAT-MOT-LAN.md) và kiểm tra Microsoft Visual C++ x64. |
 
-## Lưu trữ, chia sẻ và tích hợp
+## Đóng góp và hỗ trợ
 
-- Studio lắng nghe tại `127.0.0.1`. Dùng trên máy cá nhân và giữ máy chủ ngoài Internet công cộng. Chỉ chạy workflow và mã mở rộng từ nguồn bạn tin cậy.
-- Mở **Thư viện** để xem lại lần xuất, tải file hoặc khôi phục ảnh PNG bị ngắt khi dữ liệu ComfyUI còn khớp. ZIP đầy đủ có thể chứa mô tả và nhật ký. Dùng **Chia sẻ** để tạo gói gọn hơn rồi kiểm tra trước khi gửi.
-- Với Unity, Unreal, Godot hoặc Three.js, kiểm tra trục Y, đơn vị mét và quy ước normal map. Bản đồ ORM dùng R cho AO, G cho roughness và B cho metallic. Xem [hướng dẫn tích hợp](docs/INTEGRATION.md).
-- Khi chuyển máy, clone mã nguồn mới. Các thư mục `.runtime/`, `.venv/`, `engines/`, `exports/` và `config.json` thuộc từng máy. Giữ tài nguyên cá nhân ở bản sao lưu riêng.
+- [Báo lỗi hoặc đề xuất tính năng](https://github.com/Nlamson04/Studio-Tool/issues). Nêu công cụ, phiên bản Windows, GPU và VRAM, preset, seed, bước tái hiện, kết quả mong đợi và kết quả thực tế. Xóa token và đường dẫn cá nhân khỏi nhật ký và ảnh chụp.
+- Muốn đóng góp mã, hãy tạo nhánh từ bản fork, chạy `SELF-TEST.bat` và gửi pull request kèm ví dụ nhỏ. Chỉ gửi tài nguyên có quyền chia sẻ. Không đính kèm model, `config.json` hoặc thư mục môi trường.
+- [Liên hệ tác giả trên GitHub](https://github.com/Nlamson04).
 
-## Tài liệu và giấy phép
+[Nếu Studio hữu ích với bạn, hãy cân nhắc tặng dự án một ⭐ trên GitHub nhé!](https://github.com/Nlamson04/Studio-Tool)
 
-[Sổ tay 15 công cụ](docs/HUONG-DAN-STUDIO.md) · [Cài đặt chi tiết](docs/CAI-DAT-MOT-LAN.md) · [Workflow ComfyUI](workflows/README.md) · [Nguồn phụ thuộc](docs/SOURCES.md) · [Báo lỗi](https://github.com/Nlamson04/Studio-Tool/issues)
+## Giấy phép
 
-Đã thử tạo ảnh SD 1.5 trên CPU, render Blender 5.3.1 và ghép MP4 bằng FFmpeg trên Windows. Xác minh tệp model bằng SHA-256 chỉ cho biết tệp khớp với danh mục tải. Hãy chạy thử workflow trên thiết bị đích trước khi dùng cho dự án.
-
-Mã nguồn Studio được phát hành theo [giấy phép MIT](LICENSE.md). Khi phân phối bản sao hoặc phần đáng kể của phần mềm, giữ thông báo bản quyền và nội dung cấp phép. Engine, model, âm thanh mẫu và tài nguyên tham chiếu có điều khoản riêng.
+Mã nguồn Studio được phát hành theo [giấy phép MIT](LICENSE.md). Khi phân phối bản sao hoặc phần đáng kể của phần mềm, giữ thông báo bản quyền và nội dung cấp phép. Engine, model, âm thanh mẫu và tài nguyên tham chiếu có điều khoản riêng. Kiểm tra quyền sử dụng và phân phối đầu ra theo model, dữ liệu đầu vào và tài nguyên bên thứ ba đã dùng.
 
 **[Đọc bản dịch MIT và ví dụ áp dụng](docs/MIT.vi.md)** · [English license guide](docs/MIT.en.md) · [English README](docs/README.en.md)

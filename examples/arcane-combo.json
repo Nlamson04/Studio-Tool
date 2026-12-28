@@ -1,0 +1,12 @@
+{
+  "module": "combo",
+  "style": "arcane",
+  "kind": "slash",
+  "model": "sword",
+  "size": 256,
+  "frames": 8,
+  "fps": 24,
+  "duration": 2,
+  "intensity": 0.85,
+  "seed": 42
+}
