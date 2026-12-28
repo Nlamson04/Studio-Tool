@@ -32,7 +32,7 @@ Design a single slash for a 2D game or time a full attack with a 3D sword, sound
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/combo-ui.webp">
-  <img width="100%" src="assets/combo-steps-en.webp" alt="Combo Designer showing 256 px setup, the sword and slash preview, four timeline events and ZIP export">
+  <img width="100%" src="assets/combo-steps-en.webp" alt="Combo Designer showing 256 px setup, the charge ring and slash sheet, four timeline events and ZIP export">
 </picture>
 
 This silent walkthrough combines [actual Studio captures](assets/combo-ui.webp) and exported files. The [36-file archive](../examples/demo-combo.zip) includes `asset.glb` with the `FX_Combo` clip, PNGs, sprite sheets, WebP previews, WAV files and JSON. [View the four effects in the ZIP](../examples/demo-preview.png).

@@ -32,7 +32,7 @@ Tạo vệt chém cho game 2D hoặc đồng bộ kiếm 3D, âm thanh và camer
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/combo-ui.webp">
-  <img width="100%" src="docs/assets/combo-steps-vi.webp" alt="Combo Designer từ thiết lập 256 px, xem kiếm và vệt chém đến timeline bốn nhịp và nút ZIP đầy đủ">
+  <img width="100%" src="docs/assets/combo-steps-vi.webp" alt="Combo Designer từ thiết lập 256 px, xem vòng tụ lực và sprite sheet đến timeline bốn nhịp và nút ZIP đầy đủ">
 </picture>
 
 Ảnh động không tiếng ghép từ [giao diện thật](docs/assets/combo-ui.webp) và các tệp xuất. [Gói mẫu trong kho](examples/demo-combo.zip) có 36 tệp, gồm `asset.glb` với clip `FX_Combo`, PNG, sprite sheet, WebP, WAV và JSON. [Xem bốn hiệu ứng trong ZIP](examples/demo-preview.png).
